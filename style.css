@@ -1,0 +1,637 @@
+/* ==========================================================================
+   VARIABEL WARNA UTAMA (:root) - MAHASISWA BISA EDIT DI SINI
+   ========================================================================== */
+:root {
+    /* Silakan ganti kode HEX warna di bawah ini untuk kustomisasi tema */
+    --primary-color: #0056b3;       /* Ganti placeholder: [BIRU_PRIMARY] */
+    --secondary-color: #28a745;     /* Ganti placeholder: [HIJAU_SECONDARY] */
+    --accent-color: #1a1a1a;        /* Ganti placeholder: [HITAM_AKSEN] */
+    --bg-main: #ffffff;             /* Ganti placeholder: [PUTIH_BACKGROUND] */
+    --bg-card: #fffdf0;             /* Ganti placeholder: [KUNING_CARD] */
+    --text-main: #333333;           /* Ganti placeholder: [HITAM_TEKS_UTAMA] */
+    --text-muted: #857200;          /* Ganti placeholder: [KUNING_TEKS_SEKUNDER] */
+    
+    /* Konfigurasi Tambahan Layout */
+    --bg-light: #f8f9fa;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   RESET & PENGATURAN DASAR LAYOUT
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-main);
+    line-height: 1.6;
+}
+
+body {
+    padding-top: 70px; /* Mencegah konten terpotong navbar fixed */
+}
+
+.container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: 60px 0;
+}
+
+/* ==========================================================================
+   NAVBAR & MENU HAMBURGER (RESPONSIF)
+   ========================================================================== */
+.navbar {
+    background-color: var(--bg-main);
+    box-shadow: var(--box-shadow);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    height: 70px;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+}
+
+.nav-menu li a {
+    display: block;
+    padding: 10px 15px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-menu li a:hover {
+    color: var(--primary-color);
+}
+
+/* Tombol Menu Hamburger Mobile */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-main);
+    margin: 4px 0;
+    transition: var(--transition);
+}
+
+/* ==========================================================================
+   DESAIN TOMBOL (BUTTONS)
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: bold;
+    transition: var(--transition);
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    filter: brightness(90%);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+}
+
+.btn-outline:hover {
+    background-color: #ffffff;
+    color: var(--accent-color);
+}
+
+/* ==========================================================================
+   SISTEM GRID & CARD UMUM
+   ========================================================================== */
+.card-grid {
+    display: grid;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.col-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+}
+
+.responsive-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+}
+
+/* Box Fallback jika Gambar Error/Kosong */
+.image-fallback {
+    display: none;
+    background-color: #e0e0e0;
+    color: #666666;
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: var(--border-radius);
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   1. HERO SECTION STYLES
+   ========================================================================== */
+.hero-section {
+    background-color: var(--bg-light);
+    padding: 80px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-text h1 {
+    font-size: 38px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.hero-text .tagline {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+
+.hero-text .description {
+    margin-bottom: 30px;
+    text-align: justify;
+}
+
+.hero-image img {
+    max-height: 400px;
+    box-shadow: var(--box-shadow);
+}
+
+/* ==========================================================================
+   2. MASALAH SECTION STYLES
+   ========================================================================== */
+.problem-statement {
+    background-color: #fff5f5;
+    border-left: 4px solid #dc3545;
+    padding: 15px;
+    margin-bottom: 30px;
+    border-radius: 4px;
+}
+
+.problem-card h3 {
+    margin-bottom: 10px;
+    color: #dc3545;
+}
+
+/* ==========================================================================
+   3. SOLUSI SECTION STYLES
+   ========================================================================== */
+.solusi-section {
+    background-color: var(--bg-light);
+}
+
+.solusi-title {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    font-size: 22px;
+}
+
+.solusi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.solusi-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.solusi-item .icon-number {
+    background-color: var(--secondary-color);
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.cara-kerja, .manfaat-box {
+    background-color: var(--bg-main);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-top: 30px;
+}
+
+.cara-kerja h3, .manfaat-box h3 {
+    margin-bottom: 15px;
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 5px;
+}
+
+.manfaat-list {
+    list-style-position: inside;
+    padding-left: 10px;
+}
+
+.manfaat-list li {
+    margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   4. FITUR SECTION STYLES
+   ========================================================================== */
+.fitur-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+/* ==========================================================================
+   5. AKSES SECTION STYLES
+   ========================================================================== */
+.akses-box {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 50px 30px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    box-shadow: var(--box-shadow);
+}
+
+.akses-box h2 {
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.akses-box p {
+    margin-bottom: 30px;
+    color: #cccccc;
+}
+
+.akses-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   6. TIM SECTION STYLES
+   ========================================================================== */
+.tim-section {
+    background-color: var(--bg-light);
+}
+
+.tim-desc {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tim-card {
+    text-align: center;
+}
+
+.avatar-container {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px auto;
+    position: relative;
+}
+
+.tim-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+}
+
+.profile-fallback {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    padding-top: 45px !important;
+}
+
+.tim-card h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.tim-card .role {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   7. FOOTER STYLES
+   ========================================================================== */
+.footer {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    padding: 40px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer-brand {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.footer-text {
+    margin-top: 15px;
+    color: #999999;
+}
+
+/* ==========================================================================
+   ANIMASI SCROLL (DIPICU OLEH JS)
+   ========================================================================== */
+.section-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section-animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (DESAIN RESPONSIF MOBILE)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .col-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 60px;
+    }
+    .navbar {
+        height: 60px;
+    }
+    .menu-toggle {
+        display: flex;
+    }
+    .nav-menu {
+        position: absolute;
+        top: 60px;
+        left: -100%;
+        flex-direction: column;
+        background-color: var(--bg-main);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+    }
+    .nav-menu.active {
+        left: 0;
+    }
+    .nav-menu li {
+        margin: 15px 0;
+    }
+    /* Animasi Tombol Hamburger Menjadi Silang 'X' */
+    .menu-toggle.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .menu-toggle.active .bar:nth-child(1) {
+        transform: translateY(11px) rotate(45deg);
+    }
+    .menu-toggle.active .bar:nth-child(3) {
+        transform: translateY(-11px) rotate(-45deg);
+    }
+    .hero-grid, .solusi-grid {
+        grid-template-columns: 1fr;
+    }
+    .col-3 {
+        grid-template-columns: 1fr;
+    }
+    .hero-text h1 {
+        font-size: 28px;
+    }
+}
+
+/* ==========================================================================
+   CSS TAMBAHAN KHUSUS HALAMAN PLATFORM LMS MINI (belajar.html)
+   ========================================================================== */
+.lms-layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.lms-sidebar {
+    width: 300px;
+    background-color: var(--bg-light);
+    border-right: 1px solid #e0e0e0;
+    padding: 20px;
+    overflow-y: auto;
+    height: calc(100vh - 70px);
+    position: sticky;
+    top: 70px;
+}
+
+.lms-content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.sidebar-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.bab-menu {
+    list-style: none;
+}
+
+.bab-item {
+    margin-bottom: 15px;
+}
+
+.bab-header {
+    font-weight: bold;
+    font-size: 15px;
+    color: var(--accent-color);
+    margin-bottom: 5px;
+}
+
+.subbab-menu {
+    list-style: none;
+    padding-left: 15px;
+}
+
+.subbab-menu li a {
+    display: block;
+    padding: 5px 0;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.subbab-menu li a:hover {
+    color: var(--primary-color);
+    padding-left: 5px;
+}
+
+.materi-header {
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.materi-body p {
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.media-box {
+    margin: 30px 0;
+    background-color: var(--bg-light);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+/* Container Responsif untuk Iframe (Video/Embed Canva) */
+.embed-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+    background: #e0e0e0;
+    border-radius: var(--border-radius);
+}
+
+.embed-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (max-width: 768px) {
+    .lms-layout {
+        flex-direction: column;
+    }
+    .lms-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+    }
+    .lms-content {
+        padding: 20px;
+    }
+}
